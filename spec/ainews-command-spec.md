@@ -39,6 +39,7 @@ The `/ainews` command is a CLI tool that fetches and displays the latest AI indu
 
 ---
 Fetched from 8 sources • Last updated: Sep 20, 2024 2:15 PM
+📄 Output saved to: output/ainews-2024-09-20-1415.md
 ```
 
 ### Error Output Examples
@@ -58,9 +59,10 @@ Fetched from 8 sources • Last updated: Sep 20, 2024 2:15 PM
 
 ### Core Features
 1. **Article Retrieval**: Fetch exactly 10 AI-related news articles
-2. **Date Filtering**: Only articles published within the last 24 hours
+2. **Date Filtering**: Only articles published within the last 48 hours
 3. **Content Display**: Show title, summary, source, and publication time
 4. **Source Attribution**: Include publisher name and direct article URL
+5. **Markdown Export**: Automatically save results to timestamped markdown file in `/output` folder
 
 ### Content Requirements
 - **Title**: Original article headline (no modification)
@@ -78,7 +80,8 @@ Fetched from 8 sources • Last updated: Sep 20, 2024 2:15 PM
 2. **Language**: English articles only
 3. **Content Length**: Minimum 200 characters article length
 4. **Deduplication**: Remove articles with >80% title similarity
-5. **Recency**: Published within last 24 hours
+5. **Recency**: Published within last 48 hours
+6. **Relevance Threshold**: Minimum score of 3 points based on keyword matching
 
 ## Data Sources
 
@@ -130,6 +133,7 @@ Fetched from 8 sources • Last updated: Sep 20, 2024 2:15 PM
 - **Timeout**: 30 seconds maximum before error
 - **Caching**: 30-minute cache to avoid redundant requests
 - **Rate Limiting**: Respect RSS feed rate limits (max 1 req/min per source)
+- **File Output**: Automatic markdown file generation with timestamp naming
 
 ### RSS Feed Processing Architecture
 
@@ -230,12 +234,13 @@ Location: `~/.ainews/config.json`
 
 ## Success Criteria
 1. ✅ Consistently returns 10 relevant AI news articles
-2. ✅ All articles published within last 24 hours
+2. ✅ All articles published within last 48 hours
 3. ✅ Response time under 5 seconds in normal conditions
 4. ✅ Proper error handling for network/parsing issues
 5. ✅ Clean, readable output format
 6. ✅ Successful deduplication of similar articles
 7. ✅ Working installation as global npm package
+8. ✅ Automatic markdown file output with timestamps
 
 ## Future Enhancements (Out of Scope)
 - Custom source configuration via CLI flags

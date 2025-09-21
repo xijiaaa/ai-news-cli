@@ -1,5 +1,7 @@
 const { Command } = require('commander');
 const chalk = require('chalk');
+const fs = require('fs');
+const path = require('path');
 const RSSParser = require('../lib/rssParser');
 const FeedProcessor = require('../lib/feedProcessor');
 
@@ -52,6 +54,7 @@ class AINewsCLI {
       console.log(chalk.green(`\nCompleted in ${fetchTime}s`));
 
       this.displayResults(processedArticles);
+      this.saveToMarkdown(processedArticles);
 
     } catch (error) {
       console.error(chalk.red('❌ Error fetching news:'), error.message);
@@ -88,6 +91,49 @@ class AINewsCLI {
 
     console.log(chalk.gray('---'));
     console.log(chalk.gray(`Fetched from ${successfulSources} sources • Last updated: ${timestamp}`));
+  }
+
+  saveToMarkdown(articles) {
+    if (articles.length === 0) return;
+
+    const now = new Date();
+    const timestamp = now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+
+    const filename = `ainews-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}.md`;
+    const outputPath = path.join(process.cwd(), 'output', filename);
+
+    const markdownContent = this.generateMarkdown(articles, timestamp);
+
+    try {
+      fs.writeFileSync(outputPath, markdownContent, 'utf8');
+      console.log(chalk.green(`📄 Output saved to: ${path.relative(process.cwd(), outputPath)}`));
+    } catch (error) {
+      console.error(chalk.red('❌ Error saving markdown file:'), error.message);
+    }
+  }
+
+  generateMarkdown(articles, timestamp) {
+    const successfulSources = [...new Set(articles.map(a => a.source))].length;
+
+    let markdown = `# AI News Today\n\n`;
+    markdown += `**${articles.length} articles found** • Fetched from ${successfulSources} sources • Last updated: ${timestamp}\n\n`;
+    markdown += `---\n\n`;
+
+    articles.forEach((article, index) => {
+      markdown += `## ${index + 1}. ${article.title}\n\n`;
+      markdown += `**Summary:** ${article.description}\n\n`;
+      markdown += `**Source:** [${article.source}](${article.link})\n\n`;
+      markdown += `**Published:** ${article.formattedDate}\n\n`;
+      markdown += `---\n\n`;
+    });
+
+    return markdown;
   }
 
   run() {

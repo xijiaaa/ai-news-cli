@@ -102,7 +102,7 @@ const FEED_CONFIG = {
   summaryLength: 150,
   minArticleLength: 200,
   duplicateSimilarityThreshold: 0.8,
-  maxAge: 24 * 60 * 60 * 1000 // 24 hours in milliseconds
+  maxAge: 48 * 60 * 60 * 1000 // 48 hours in milliseconds
 };
 
 module.exports = {
