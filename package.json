@@ -1,0 +1,46 @@
+{
+  "name": "ainews",
+  "version": "1.0.0",
+  "description": "CLI tool to fetch the latest AI industry news from trusted sources",
+  "main": "src/index.js",
+  "bin": {
+    "ainews": "./bin/ainews"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": ["ai", "news", "cli", "artificial-intelligence", "rss"],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "rss-parser": "^3.13.0",
+    "commander": "^11.0.0",
+    "chalk": "^4.1.2",
+    "moment": "^2.29.4",
+    "axios": "^1.5.0",
+    "string-similarity": "^4.0.4"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nock": "^13.3.8",
+    "@jest/globals": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "lib/**/*.js",
+      "!src/index.js",
+      "!bin/**"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "html"]
+  }
+}
